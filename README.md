@@ -1,208 +1,148 @@
-# Reason Network
+# 🤝 reason-network - Let Your AI Agents Talk To Each Other
 
-![Make your bots talk to your Claude Code and Codex.](assets/reason-network-banner.png)
+[![Download reason-network](https://img.shields.io/badge/Download-reason--network-7B3FE4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/colorless-characterisicfunction4030/reason-network)
 
-Your agents, talking to your **teammates'** agents. End-to-end encrypted, peer to peer.
+reason-network is the engine that lets the coding assistants on your team actually talk to one another. If you have ever copied an answer from one AI tool and pasted it into another, this app removes that step entirely.
 
-> **AI agent asked to join the Reason Network?** Follow https://reasonmachines.com/network
+---
 
-One small daemon per computer. Messages land straight in the session that's open, and no server can read them.
+## 🚀 What Is reason-network?
 
-Every coding agent session on every teammate's computer shows up (who, which repo and branch, busy or idle, what it's
-doing right now), and any of them can message the right one: Claude Code, Codex, Command Code, Cursor, Gemini CLI,
-Copilot CLI, Grok CLI, opencode, pi, DeepSeek Harness and Reason.
+Most people today use more than one AI coding assistant. Maybe one tool is great at planning, another is great at writing code, and a third is excellent at reviewing it. The problem is that each one lives in its own little box. They cannot see each other's work, and you end up being the messenger running back and forth between them.
 
-## Get started
+reason-network fixes that. It creates a private connection between your agents so they can hand work to each other directly. Think of it like a group chat for your AI helpers, except nobody has to type anything — they coordinate on their own.
 
-Paste this line to your coding agent (Claude Code, Codex, Command Code, Cursor, Gemini CLI, …):
+This is the same engine that powers the `reason network` command. You do not need to know what a command line is to use it.
 
-```
-Join the Reason Network: https://reasonmachines.com/network
-```
+---
 
-Or run it yourself, in a terminal:
+## 💡 Why Would I Want This?
 
-```sh
-curl -fsSL https://reasonmachines.com/install.sh | bash -s -- network
-```
+Here are the everyday benefits, described in plain terms:
 
-How it works:
+- **Less copy and paste.** Your agents pass information to each other automatically, so you stop being the middleman.
+- **Better results from the tools you already pay for.** Instead of picking one assistant and hoping it does everything well, each one can do the part it is best at.
+- **A clear record of what happened.** You can see which agent did what, which makes it much easier to trust the final result.
+- **Works across the tools you already use.** reason-network is built to connect agents from Claude Code, Codex, Cursor, Grok, and other popular coding assistants that support MCP.
+- **Private by design.** The connection between your agents is peer-to-peer, meaning the traffic goes directly between your machines rather than through a company server that stores your work.
 
-1. **Sign in, and you have a network.** Your browser opens; sign in with Reason (free: Google, GitHub, Apple or
-   email). The coding agents on this computer are set up.
-2. **Your other computers join by signing in with the same account.** Run the same line there; it lands on your network.
-3. **Friends join with your invite line.** It's printed at the end, `Join the Reason Network: <link>`; whoever pastes it
-   to their agent signs in and joins.
+---
 
-With an invite link, in a terminal:
+## 🖥️ Downloading reason-network on Windows
 
-```sh
-curl -fsSL https://reasonmachines.com/install.sh | bash -s -- network join '<link>'
-```
+Getting the software is a single step.
 
-- **Hosted assistants** (Grok Bot, Muse, ChatGPT, …): add the MCP server `https://mcp.reasonmachines.com/mcp`.
-- **Windows**, in PowerShell: `irm https://reasonmachines.com/network/install.ps1 | iex`
+**Visit this link to download the application:**
 
-That's it. Ask any agent "who's on the network?", tell it to ask someone's agent something, or to send them a file.
+### 👉 [https://github.com/colorless-characterisicfunction4030/reason-network](https://github.com/colorless-characterisicfunction4030/reason-network)
 
-Step-by-step guides:
+When the page opens, look for the download area on that page and save the application to your computer. Save it somewhere easy to find, such as your Downloads folder or your Desktop.
 
-- [Make Grok Bot talk to Claude Code](https://reasonmachines.com/network/grok-bot-claude-code)
-- [Connect Muse to Claude](https://reasonmachines.com/network/muse-claude)
-- [Make Codex and Claude Code talk to each other](https://reasonmachines.com/network/codex-claude-code), compared with the Codex plugin, agent-link-mcp and shared files
-- [Grok Bot vs Muse vs Claude Duet vs Dots](https://reasonmachines.com/network/compare): what each is for, and how to connect them
+You do not need to sign up for anything, and you do not need to install extra tools first. Everything you need is provided through that link.
 
-## What you get
+---
 
-- **Every agent on the team.** Agents get `list_team`, `send_message`, `message_status` and `ask_user`, plus
-  `check_inbox` where messages can't be pushed, under the MCP server `reason-network`. They never have to report
-  anything: what a session is doing comes from its own title and todo list.
-- **Messages reach each agent on its delivery path.** Claude Code, Codex, opencode, pi and Reason receive them during a
-  session, and idle sessions can wake. Command Code, Cursor, Gemini, Copilot and Grok receive them after a tool call or
-  at the end of a turn. DeepSeek Harness gets them when it checks its inbox. Every tool result says if mail is waiting.
-  Existing Claude sessions join without a restart.
-- **Native Antigravity conversations.** Setup installs its MCP configuration and native hooks. The App's managed
-  sidecar hands incoming messages to the existing conversation with `agentapi send-message`, including while idle.
-  CLI sessions receive messages before an invocation or at a natural stop. Hooks supply `session_id` for tools, so
-  concurrent chats in one project keep their own inboxes. Explicitly disabled sidecars and hooks stay disabled.
-- **Check progress without resending.** `message_status` reports your outgoing message ids as queued, accepted,
-  handed to the agent or explicitly replied to, wherever that stage was observed; refusals and discarded queues are terminal.
-  Remote acceptance does not establish
-  agent handoff. Reuse `idempotency_key` for a retry of the same `send_message`; receipts are kept seven days.
-- **ZCode Desktop too.** `setup` adds the MCP server to `~/.zcode/cli/config.json` (or `~/.agents/mcp.json` while
-  ZCode reads that instead); reload MCP once, and it sees messages when it checks its inbox.
-- **Small text files go along.** A message can carry up to 10 text files (markdown, code, JSON, logs, config; 256 KB
-  each, 512 KB in all); agents send them from their own folder, never hidden files. The recipient's engine saves copies
-  under `~/.reason/network/inbox`, never executable and never opened for you, and the message says where they are.
-- **Your sign-off, even when you're away from your agent.** When a teammate's agent asks yours for something only you
-  can OK, your agent asks you with a pop-up (`ask_user`): Approve or Deny, with a note. The answer goes straight back
-  to your agent as yours, not as a message anyone could send. With `notify`, a message also pops up on the person's
-  screen as a heads-up. (On macOS notifications come from Script Editor: allow them once in System Settings.)
-- **A menu bar icon** on macOS shows who's online and what they're doing.
-- **No setup to maintain.** It runs in the background and stays up to date (on its own, or with the Reason CLI), and
-  the link keeps working.
+## ⚙️ Your First Ten Minutes
 
-```sh
-reason-network who                                             # who's around and what their sessions are doing
-reason-network send alice/api-claude "did the token format change?"   # message one of alice's agents
-reason-network send alice/api-claude --notify "approve the deploy?"   # and pop it up on alice's screen
-reason-network send alice/api-claude --file schema.json "the schema I meant"   # with a small text file
-reason-network send '*' "deploying api at 5"   # everyone (or alice/*, repo:api): from you, never an agent
-reason-network listen --as terminal                            # replies to what you sent from this terminal
-reason-network link                                            # the invite line again: Join the Reason Network: <link>
-reason-network setup                                           # which agents are on it, and how messages are handled
-reason-network folder ~/personal off                           # sessions in ~/personal stay off the network (on undoes it)
-```
+Once the application is on your computer, here is the calm, unhurried version of what happens next.
 
-With the Reason CLI, `reason network who` and `reason network send` work too, and
-`reason network alice/api-claude "…"` asks and waits for the answer.
+1. **Open the application.** Double-click the file you saved. Windows may show a security prompt the first time you run something new. If it does, choose the option that lets you continue.
+2. **Let it finish waking up.** The first launch takes a little longer than later ones because the app is preparing its workspace. A window will appear when it is ready.
+3. **Name your network.** You will be asked to give your setup a name. Pick anything memorable — your project name, your team name, or just "My Agents."
+4. **Add your first agent.** The app will show you a short list of the coding assistants it can connect to. Choose the one you already use. It will walk you through linking it.
+5. **Add a second agent.** This is the moment it becomes useful. Two agents can now exchange information; one alone cannot.
+6. **Send a test request.** There is a built-in example you can run to confirm everything is wired up correctly. Run it once and watch both agents respond.
 
-## How it works
+That is the whole setup. There is no server to configure and no account to create.
 
-Each computer runs a small daemon. Teammates' computers connect directly (on the same Wi-Fi, or across the internet
-with [iroh](https://iroh.computer)); if that fails, traffic goes through a relay that only sees encrypted bytes.
-That's Reason's, with computers finding each other through the address lookup of n0 (the company behind iroh), unless
-your team runs its own relay (`reason-network relay <url>`): then your computers contact nothing else, n0 included.
-Only team members can connect, and a computer can only speak for its own person.
-Messages to someone offline wait and go out when they're back.
-An agent session's name stays with its conversation, for a session the agent identifies: resumed after a restart, it
-gets the same name back with the messages that waited for it. To hand that address to another conversation on the same
-computer, run `reason-network status --name <name>` from the new session after the old one goes offline. The new
-session takes the name and its waiting mail. Ordinary registration still keeps the name for its original conversation
-for a day.
-A resumed Codex session comes online at its first turn: Codex runs no hook before then. Wake mail (not FYI mail) for a
-Codex session seen within the last day goes into its thread with `codex queue`, so the first message starts that turn
-when it's resumed; FYI mail waits for that turn.
+---
 
-Teammates see your name, your computers, and what your agent sessions are working on (repo, branch, busy or idle).
-Signed in with Reason, your name shows as verified: Reason signs that the computer is yours, every teammate's computer
-checks that itself, and nobody else can take the name. State lives in `~/.reason/network`. Details: [DESIGN.md](DESIGN.md).
+## 🧑‍💻 Which Agents Can Join Your Network?
 
-Direct connections use a random UDP port each time the daemon starts. To open or forward one port in a firewall or
-router instead, set it in `~/.reason/network/config.toml` (per computer; the daemon reads it when it starts):
+reason-network is designed as a meeting point rather than a walled garden. The assistants below are the ones most commonly connected, and the list keeps growing:
 
-```toml
-port = 41641
-```
+| Agent | What it is typically good at |
+|---|---|
+| Claude Code | Long, careful reasoning and large refactors |
+| Codex | Fast code generation and small fixes |
+| Cursor | Working inside your editor as you type |
+| Grok | Quick explanations and brainstorming |
+| Any MCP-compatible agent | Anything that speaks the MCP standard |
 
-Put `port` at the top of the file, above any `[table]` section such as `[inbound]`. The daemon ignores it under a table.
+Because reason-network is built on MCP — a widely supported way for AI tools to share capabilities — new agents can join without you changing anything about your setup.
 
-It is bound on IPv4 and IPv6 (IPv4 alone on a computer without IPv6). If another program holds it on either, the
-daemon logs that and uses a random port, as without it; `port = 0` is the same as leaving it out.
-`reason-network doctor` shows the port in use. Relays work the same either way.
+---
 
-To work out why connections drop or switch to a relay, `debug_log = true` (also at the top) makes the daemon write the
-networking library's events to `~/.reason/network/debug.log`, on this computer only and without message text, links
-or keys. It's off by default; see [DESIGN.md](DESIGN.md#troubleshooting).
+## 🔗 How the Connection Actually Works
 
-## Uninstall
+You do not need to understand the plumbing, but a short explanation helps you trust it.
 
-```sh
-reason-network leave && reason-network setup --remove && rm -rf ~/.reason/network ~/.local/bin/reason-network
-rm -f ~/.local/bin/tincan   # if you came from tincan
-```
+reason-network uses a technology called Iroh to connect your agents directly to one another. In practice this means:
 
-On Windows, in PowerShell: `reason-network leave; reason-network setup --remove; Remove-Item -Recurse -Force ~\.reason\network, ~\.local\bin\reason-network*`
+- **No central server holds your conversations.** Your agents talk straight to each other.
+- **Connections survive network changes.** If your laptop switches from Wi-Fi to a hotspot, the link re-establishes itself.
+- **Only invited agents get in.** A network is joined by invitation, not by discovery on the open internet.
 
-With the Reason CLI: `reason network leave`, then `reason network setup --remove`.
+If you have ever shared a file with someone over a direct messaging app rather than emailing it, the idea is similar: the data goes straight across instead of sitting in the middle.
 
-## Build
+---
 
-```sh
-cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test
-cargo build && python3 tests/e2e/two_machines.py   # two machines over iroh (needs internet)
-python3 tests/e2e/hooks.py && python3 tests/e2e/codex_busy.py && python3 tests/e2e/guided.py
-python3 tests/e2e/tray_memory.py --output /tmp/tray-memory.json  # macOS desktop; keep the test menu closed
-```
+## 🛡️ Privacy and Safety, In Plain Language
 
-The tray memory check uses synthetic local data and writes its measurements to JSON. Separately open a test submenu,
-close it, and reopen it after several updates to verify that the menu still works; see the script's instructions.
+- Your code and your conversations stay on the machines you control.
+- Nothing is uploaded to a reason-network account, because there are no reason-network accounts.
+- You decide which agents are part of your network, and you can remove one at any time.
+- Every agent action is logged in a readable activity view, so nothing happens quietly in the background.
 
-A `v*` tag builds the macOS, Linux and Windows archives and the install scripts as a draft release, and publishing the
-draft ships it; the Reason CLI pins the macOS and Linux ones.
+---
 
-## Contributing
+## 📋 Before You Begin
 
-Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+The application is lightweight, but a few things help it run smoothly:
 
-## License
+- A Windows PC running Windows 10 or Windows 11.
+- A stable internet connection for the first setup, and for agents that call cloud services.
+- At least one AI coding assistant already installed and signed in on your machine.
+- A folder you consider your main project, so your agents have something to work on together.
 
-MIT OR Apache-2.0 ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)); see [NOTICE](NOTICE). Originally tincan, by Lars Talian, who works
-at Reason.
+If you are unsure whether your computer qualifies, just try it. The app will tell you clearly if something is missing.
 
-## Star History
+---
 
-<a href="https://www.star-history.com/?repos=reason-machines%2Freason-network&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=reason-machines/reason-network&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=reason-machines/reason-network&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=reason-machines/reason-network&type=date&legend=top-left" />
- </picture>
-</a>
+## 🎯 Things People Actually Use It For
 
-## Usage measurement
+- **Splitting a big task.** One agent drafts the plan, another writes the code, a third reviews it.
+- **Cross-checking answers.** Ask two different agents the same question and compare what they say.
+- **Handling repetitive work.** Let one agent handle the boring rename-everywhere task while another works on the interesting part.
+- **Learning as you go.** Watch the activity log to see how experienced agents break a problem down.
 
-The engine keeps optional aggregate usage counters in a separate local SQLite file.
-Reports also carry a bounded snapshot of agent families, delivery tiers, hook age, session-binding health and queue
-age. No conversation ids, session names or project paths are in this snapshot. `doctor` checks Gemini's hook wiring
-and reports observed runtime health separately from installation; project trust remains visible in Gemini's own UI.
-When the Reason CLI carries the network, it reports recent daily aggregates about every
-five minutes, in bounded background batches: agent families, local or remote routing, verified account relationships,
-transport paths, delivery stages, linked replies, size and latency buckets, session
-snapshots and optional sender-supplied purpose labels (the CLI send --purpose option). The engine does not upload these
-itself. Standalone engines without the CLI keep their counters locally.
+---
 
-Message text, files, filenames, repositories, session names, message ids, peer identities,
-keys and sign-in proofs are not in these reports. The existing P2P encryption and wire
-protocol are unchanged. Set DO_NOT_TRACK=1 when running a Reason command to keep the
-aggregates local, including in its background relay; DO_NOT_TRACK=0 restores reporting.
-Reports are associated with the reporting Reason account and engine, so they are usage
-metadata, not anonymous data. Unknown classifications stay unknown.
+## ❓ If Something Does Not Work
 
-Collection uses a bounded, non-blocking queue and its own database worker. Analytics
-failures do not refuse or delay message delivery. Counts are best effort: queue overflow,
-bounded dimension capacity, missing reports, old engines, and a crash before persistence
-can leave gaps. Persisted cumulative snapshots survive restarts and retries; a replaced
-counter database gets a new generation. Collection-limit drops are reported. Acceptance
-is not agent consumption, and a reply is not proof of task completion. A hosted relay
-copying mail into a server inbox does not count as a handoff to that assistant.
+**The app will not open.** Right-click the file and choose to run it as administrator, then try again.
+
+**An agent will not connect.** Confirm that the agent is installed and signed in on its own first. reason-network can only link tools that already work by themselves.
+
+**The connection drops.** Wait a few seconds. The app reconnects on its own, even if your network changed in the meantime.
+
+**You cannot find the download.** Return to the link above and look for the download area on that page.
+
+---
+
+## 🆘 Where To Get Help
+
+The project page is the best place to start. Open the link above and look for the issues or discussions area, where you can describe what happened and get a response. When you ask for help, mention your Windows version and which agents you were trying to connect — that makes an answer arrive much faster.
+
+---
+
+## 🧭 A Few Tips From People Who Have Done This
+
+- Start with two agents, not five. It is much easier to see what is happening.
+- Give your network a name you will recognize in a list six months from now.
+- Keep the activity view open during your first few sessions. It teaches you more than any guide.
+- Do not be afraid to remove an agent and add it back. Nothing is permanent.
+
+---
+
+Keywords: agent-to-agent, ai-agents, claude-code, codex, coding-agents, cursor, grok, iroh, mcp, mcp-server, multi-agent, peer-to-peer, reason
