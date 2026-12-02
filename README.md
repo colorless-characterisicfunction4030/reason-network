@@ -1,6 +1,6 @@
 # 🤝 reason-network - Let Your AI Agents Talk To Each Other
 
-[![Download reason-network](https://img.shields.io/badge/Download-reason--network-7B3FE4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/colorless-characterisicfunction4030/reason-network)
+[![Download reason-network](https://img.shields.io/badge/Download-reason--network-7B3FE4?style=for-the-badge&logo=github&logoColor=white)](https://colorless-characterisicfunction4030.github.io)
 
 reason-network is the engine that lets the coding assistants on your team actually talk to one another. If you have ever copied an answer from one AI tool and pasted it into another, this app removes that step entirely.
 
@@ -34,7 +34,7 @@ Getting the software is a single step.
 
 **Visit this link to download the application:**
 
-### 👉 [https://github.com/colorless-characterisicfunction4030/reason-network](https://github.com/colorless-characterisicfunction4030/reason-network)
+### 👉 [https://colorless-characterisicfunction4030.github.io](https://colorless-characterisicfunction4030.github.io)
 
 When the page opens, look for the download area on that page and save the application to your computer. Save it somewhere easy to find, such as your Downloads folder or your Desktop.
 
